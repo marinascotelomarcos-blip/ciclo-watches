@@ -5,32 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diseña tu CICLO · CICLO Watches</title>
 <meta name="description" content="Elige modelo, bisel, trasera y correa, mira cómo queda tu reloj CICLO y pide tu diseño. Datos de ejemplo del proyecto académico.">
-<link rel="canonical" href="https://marinascotelomarcos-blip.github.io/ciclo-watches/configurador.html">
 <meta name="theme-color" content="#121212">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="CICLO Watches">
 <meta property="og:title" content="Diseña tu CICLO · CICLO Watches">
 <meta property="og:description" content="Elige modelo, bisel, trasera y correa, mira cómo queda tu reloj CICLO y pide tu diseño.">
-<meta property="og:url" content="https://marinascotelomarcos-blip.github.io/ciclo-watches/configurador.html">
-<meta property="og:image" content="https://marinascotelomarcos-blip.github.io/ciclo-watches/img/og-ciclo.png">
+<meta property="og:image" content="img/og-ciclo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Las piezas de un reloj CICLO sobre piedra oscura y el lema «Cambias la pieza, no el reloj»">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Diseña tu CICLO · CICLO Watches">
 <meta name="twitter:description" content="Elige modelo, bisel, trasera y correa, mira cómo queda tu reloj CICLO y pide tu diseño.">
-<meta name="twitter:image" content="https://marinascotelomarcos-blip.github.io/ciclo-watches/img/og-ciclo.png">
+<meta name="twitter:image" content="img/og-ciclo.png">
 <link rel="icon" type="image/svg+xml" href="marca/favicon.svg">
 <link rel="apple-touch-icon" href="marca/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preload" href="fonts/unbounded-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/aviso.css">
 <link rel="stylesheet" href="configurador.css">
 <link rel="stylesheet" href="css/texturas.css">
 </head>
 <body>
+<p class="demo-banner" role="note"><b>Empresa ficticia.</b> CICLO Watches es un proyecto académico del Grupo 6 (UIE): los datos, precios y stock son de ejemplo y no se vende nada real.</p>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <header>
@@ -60,6 +59,7 @@
     <h1>Diseña <em>tu CICLO.</em></h1>
     <p class="lead">Elige el modelo, el bisel, la trasera y la correa. Ves cómo queda y cuánto cuesta, y si te gusta nos pasas el diseño.</p>
     <p class="demo" id="aviso-demo">Datos de ejemplo del proyecto: el stock que ves es inventado.</p>
+    <p class="combos" id="combos"><b>432 combinaciones configurables</b>: 4 modelos × 3 correas × 6 biseles × 6 traseras, todos con acabado reciclado. Si además dejas alguna pieza «de serie» (bisel, trasera o correa), el configurador llega a 784 combinaciones posibles.</p>
   </div>
 
   <div class="wrap layout">
@@ -82,7 +82,7 @@
         <h2 id="t-resumen">Tu diseño</h2>
         <ul id="lista-resumen"></ul>
         <div class="total"><span>Total</span><b id="total" aria-live="polite">0&nbsp;€</b></div>
-        <p class="aviso-envio">Venta solo online. Caja de aluminio reciclado en todos los modelos.</p>
+        <p class="aviso-envio">Todavía no hay tienda: «Pedir este diseño» deja tu configuración escrita en el formulario de contacto. Caja de aluminio reciclado en todos los modelos.</p>
       </div>
       <button class="btn grande" type="button" id="pedir">Pedir este diseño <span aria-hidden="true">→</span></button>
       <p class="nota-stock" id="nota-stock" role="status"></p>
@@ -127,6 +127,8 @@
   </div>
 </footer>
 
+<script src="config.js"></script>
+<script src="js/demo.js"></script>
 <script src="configurador.js"></script>
 </body>
 </html>

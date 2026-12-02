@@ -38,3 +38,5 @@
 @media (max-width:520px){.cita-form .row2{grid-template-columns:1fr}.cita-form{padding:26px 16px 20px}}
 @media (prefers-reduced-motion:reduce){.cita[open]{animation:none}.cita-dia,.cita-hueco{transition:none}}
 .cita [hidden]{display:none!important}
+
+.cita-aviso{margin:0;padding:8px 12px;border-radius:12px;background:#20250F;color:#F2F1EC;font-size:13.5px}

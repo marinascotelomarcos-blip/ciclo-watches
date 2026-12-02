@@ -121,3 +121,8 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;b
   .nombre{font-size:14px;overflow-wrap:anywhere}
 }
 @media (max-width:380px){.grid{grid-template-columns:1fr}}
+
+/* Cifra de combinaciones y avisos de modo demostración */
+.combos{margin:10px 0 0;max-width:640px;color:var(--ink-soft);font-size:14.5px}
+.combos b{color:var(--ink)}
+.nota-stock.err{color:#F08A4B}

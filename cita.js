@@ -47,6 +47,7 @@
       <button class="cita-x" type="button" data-cerrar aria-label="Cerrar">×</button>
       <div><span class="eyebrow">Reparaciones</span>
       <h2 id="cita-titulo">Pide tu cita,<br><em>sin esperas.</em></h2></div>
+      <p class="cita-aviso">Empresa ficticia: es una demostración y no se atiende a nadie de verdad.</p>
       <p class="dlg-texto">Elige un día y una hora, cuéntanos qué le pasa al reloj y te lo confirmamos por correo.</p>
       <fieldset><legend>1. Elige el día</legend><div class="cita-dias" id="cita-dias"></div></fieldset>
       <fieldset><legend>2. Elige la hora</legend><div class="cita-huecos" id="cita-huecos"></div></fieldset>
@@ -138,20 +139,22 @@
     if (!f.modelo.value) { f.modelo.focus(); return avisa("Elige el modelo de tu reloj.", true); }
     if (!v("problema")) { f.problema.focus(); return avisa("Cuéntanos qué le pasa al reloj.", true); }
     if (!f.consentimiento.checked) { f.consentimiento.focus(); return avisa("Para pedir la cita, marca la casilla de privacidad.", true); }
-    if (!CONEXIONES.webhookCita) return avisa("Las citas todavía no están activas. Vuelve a probar en unos días o escríbenos desde «Contáctanos».", true);
-
     enviando = true; boton.disabled = true; avisa("Enviando…");
     const datos = { fecha, hora, nombre: v("nombre"), correo: v("correo"), modelo: f.modelo.value, problema: v("problema"),
                     consentimiento: true, origen: "web", enviado: new Date().toISOString() };
-    try {
-      const r = await fetch(CONEXIONES.webhookCita, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) });
-      if (r.status === 409) { hora = null; pintaHuecos(); resumen(); avisa("Ese hueco ya está cogido. Elige otra hora y lo intentamos.", true); }
-      else if (!r.ok) throw new Error(String(r.status));
-      else {
-        $("cita-ok-texto").textContent = "Gracias, " + datos.nombre + ". Te esperamos el " + largo(new Date(fecha + "T12:00:00")) + " a las " + hora + ". Te hemos enviado la confirmación a " + datos.correo + ".";
-        form.hidden = true; hecho.hidden = false;
-      }
-    } catch { avisa("No se ha podido pedir la cita. Prueba de nuevo en un momento.", true); }
+    const r = await CICLO.post(CONEXIONES.webhookCita, datos);
+    const diaTxt = largo(new Date(fecha + "T12:00:00"));
+    if (r.demo) {
+      $("cita-ok-titulo").textContent = "Cita de ejemplo";
+      $("cita-ok-texto").textContent = CICLO.msgCita(datos.nombre, diaTxt, hora);
+      form.hidden = true; hecho.hidden = false;
+    } else if (r.status === 409) { hora = null; pintaHuecos(); resumen(); avisa("Ese hueco ya está cogido. Elige otra hora y lo intentamos.", true); }
+    else if (!r.ok) avisa((r.json && r.json.error) || "No se ha podido pedir la cita. Revisa los datos y prueba de nuevo.", true);
+    else {
+      $("cita-ok-titulo").textContent = "¡Cita pedida!";
+      $("cita-ok-texto").textContent = "Gracias, " + datos.nombre + ". Te esperamos el " + diaTxt + " a las " + hora + ". Te enviaremos la confirmación a " + datos.correo + ".";
+      form.hidden = true; hecho.hidden = false;
+    }
     enviando = false; boton.disabled = false;
   });
 })();

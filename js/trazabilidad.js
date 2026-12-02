@@ -48,7 +48,7 @@
     Object.keys(datos.piezas).forEach(function (k) {
       var p = datos.piezas[k];
       var a = el("article", "ficha");
-      if (p.foto) { var img = el("img"); img.src = p.foto; img.alt = ""; img.width = 460; img.height = 345; img.loading = "lazy"; img.decoding = "async"; a.appendChild(img); } else if (p.color) { var m = el("div", "ficha-color"); m.style.backgroundColor = p.color; m.setAttribute("data-tx", k); m.setAttribute("aria-hidden", "true"); a.appendChild(m); }
+      if (p.foto) { var img = el("img"); img.src = p.foto; img.alt = "Muestra del material: " + p.material; img.width = 460; img.height = 345; img.loading = "lazy"; img.decoding = "async"; a.appendChild(img); } else if (p.color) { var m = el("div", "ficha-color"); m.style.backgroundColor = p.color; m.setAttribute("data-tx", k); m.setAttribute("aria-hidden", "true"); a.appendChild(m); }
       var b = el("div", "ficha-body");
       b.appendChild(el("h3", null, p.nombre));
       b.appendChild(el("p", "mat", p.material + (p.usos ? " · " + p.usos : "")));
@@ -123,6 +123,6 @@
   }).then(function (j) { datos = j; pintarFichas(); ejemplos(); })
     .catch(function () {
       var c = $("fichas"); c.textContent = "";
-      c.appendChild(el("p", "error", "No he podido cargar las fichas. Si abres el archivo directamente desde el disco, el navegador lo bloquea: sírvelo con un servidor local (python3 -m http.server)."));
+      c.appendChild(el("p", "error", "No he podido cargar las fichas. Abre esta web desde el servidor local: ejecuta ./servir.sh o python3 -m http.server y entra en http://localhost:8000."));
     });
 })();

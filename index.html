@@ -5,29 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CICLO Watches · Cambias la pieza, no el reloj</title>
 <meta name="description" content="Relojes inteligentes por piezas, hechos con material reciclado. Cambias la pieza, no el reloj.">
-<link rel="canonical" href="https://marinascotelomarcos-blip.github.io/ciclo-watches/">
 <meta name="theme-color" content="#121212">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="CICLO Watches">
 <meta property="og:title" content="CICLO Watches · Cambias la pieza, no el reloj">
 <meta property="og:description" content="Relojes inteligentes por piezas, hechos con material reciclado. Cambias la pieza, no el reloj.">
-<meta property="og:url" content="https://marinascotelomarcos-blip.github.io/ciclo-watches/">
-<meta property="og:image" content="https://marinascotelomarcos-blip.github.io/ciclo-watches/img/og-ciclo.png">
+<meta property="og:image" content="img/og-ciclo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Las piezas de un reloj CICLO sobre piedra oscura y el lema «Cambias la pieza, no el reloj»">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CICLO Watches · Cambias la pieza, no el reloj">
 <meta name="twitter:description" content="Relojes inteligentes por piezas, hechos con material reciclado. Cambias la pieza, no el reloj.">
-<meta name="twitter:image" content="https://marinascotelomarcos-blip.github.io/ciclo-watches/img/og-ciclo.png">
+<meta name="twitter:image" content="img/og-ciclo.png">
 <link rel="icon" type="image/svg+xml" href="marca/favicon.svg">
 <link rel="apple-touch-icon" href="marca/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Fuentes sin bloquear: la web se pinta al momento con la letra del sistema y cambia cuando llegan (aunque no haya internet) -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preload" href="fonts/unbounded-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/aviso.css">
 <script>
   // Solo si el navegador sabe avisar al bajar, los bloques empiezan escondidos para aparecer.
   // Sin esto (vista previa, impresión, sin JavaScript) la web se ve entera desde el principio.
@@ -249,13 +246,14 @@
   /* Aparición suave al hacer scroll */
   .js-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
   .js-reveal .reveal.in{opacity:1;transform:none}
-  @media print{.js-reveal .reveal{opacity:1;transform:none}}
+  @media print{.js-reveal .reveal{opacity:1!important;transform:none!important}}
 
   /* CICLO · interacciones A2-A4 */
   .strap-picker{display:flex;gap:12px;align-items:center;padding:0 20px 16px}
-  .strap-swatch{width:22px;height:22px;border-radius:50%;border:2px solid rgba(242,241,236,.24);background:var(--swatch);cursor:pointer;padding:0;transition:transform .2s,border-color .2s}
+  .strap-picker{gap:18px}
+  .strap-swatch{width:26px;height:26px;border-radius:50%;border:2px solid rgba(242,241,236,.24);background:var(--swatch);cursor:pointer;padding:0;transition:transform .2s,border-color .2s}
   .strap-swatch{position:relative}
-  .strap-swatch::after{content:"";position:absolute;inset:-6px;border-radius:50%} /* zona táctil de 34 px sin cambiar el dibujo */
+  .strap-swatch::after{content:"";position:absolute;inset:-9px;border-radius:50%} /* zona táctil de 44 px sin cambiar el dibujo */
   .strap-swatch:hover{transform:scale(1.12)}
   .strap-swatch.active{border-color:var(--clay);outline:2px solid var(--clay);outline-offset:2px}
   .loader-ring{width:27px;height:27px;flex:0 0 27px;border:3px solid rgba(212,242,92,.18);border-top-color:var(--clay);border-right-color:var(--clay);border-radius:50%;animation:ciclo-spin 1.4s linear infinite}
@@ -270,14 +268,17 @@
   input::placeholder,textarea::placeholder{color:#8B8C88;opacity:1}
 
   /* Pulido: contraste del número de paso, enlace de salto, aire final para que el botón del asistente no tape el pie */
-  .step .n{color:var(--ink-soft)}
+  .step .n{color:var(--ink-soft)} /* contraste >= 4,5:1 sobre la tarjeta */
+  .soon a{color:var(--clay-t)}
+  .ok-legal input{width:24px;height:24px;flex:0 0 24px}
+  .bot-form input,.bot-form button{min-height:44px}
+  .bot-head .x{min-width:44px;min-height:44px}
   .salto{position:absolute;left:12px;top:-60px;z-index:30;background:var(--clay);color:#121212;padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none}
   .salto:focus{top:10px}
   footer .row a{color:var(--ink)}
   @media (max-width:900px){footer{padding-bottom:104px}}
   /* Táctil: zonas de toque de 40 px o más sin cambiar el dibujo */
   @media (pointer:coarse){
-    .strap-swatch::after{inset:-9px}
     .bot-head .x{min-width:40px;min-height:40px}
     footer a{display:inline-block;padding:10px 4px}
   }
@@ -326,8 +327,8 @@
 <link rel="stylesheet" href="cita.css">
 </head>
 <body>
+<p class="demo-banner" role="note"><b>Empresa ficticia.</b> CICLO Watches es un proyecto académico del Grupo 6 (UIE): los datos, precios y stock son de ejemplo y no se vende nada real.</p>
 <a class="skip" href="#inicio">Saltar al contenido</a>
-<a class="salto" href="#inicio">Saltar al contenido</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -384,7 +385,7 @@
     <div class="strip reveal">
       <ul>
         <li><span class="counter" data-count="5">5</span>piezas que se cambian por separado</li>
-        <li><span><b class="counter" data-count="100">100</b>&nbsp;%</span>venta online, directa a ti</li>
+        <li><span class="counter" data-count="6">6</span>acabados reciclados para bisel y trasera</li>
         <li><span class="counter" data-count="4">4</span>modelos para cada plan</li>
         <li><span class="counter" data-count="1">1</span>reloj que te dura años</li>
       </ul>
@@ -445,7 +446,7 @@
           <span class="eyebrow">Modelos y piezas</span>
           <h2>Combínalo<br>como quieras.</h2>
         </div>
-        <p class="lead">Elige el modelo y vístelo con la correa, el bisel y la trasera que te gusten. Lo vendemos directamente en nuestra tienda online, sin intermediarios.</p>
+        <p class="lead">Elige el modelo y vístelo con la correa, el bisel y la trasera que te gusten. Nuestra idea es venderlo directamente, sin intermediarios; de momento no hay tienda: tu diseño llega por el formulario de contacto.</p>
       </div>
 
       <div class="models">
@@ -525,7 +526,7 @@
           </ul>
         </div>
       </div>
-      <p class="soon reveal"><b>Muy pronto</b> Diseña tu reloj en 3D y elige solo entre las piezas que tenemos en ese momento.</p>
+      <p class="soon reveal"><b>Disponible</b> <span>Diseña tu reloj en el <a href="configurador.html">configurador</a>: 432 combinaciones configurables, y solo puedes elegir las piezas que hay en stock (de ejemplo).</span></p>
     </div>
   </section>
 
@@ -597,7 +598,7 @@
           <p id="nota-contacto" class="note" role="status"></p>
         </form>
         <div class="side" style="margin-top:22px">
-          <small>¿Quieres enterarte de los modelos y piezas nuevas?</small>
+          <small>¿Quieres enterarte de los modelos y piezas nuevas? (Empresa ficticia: el 10 % de bienvenida es un ejemplo, no hay cupones.)</small>
           <form id="form-novedades" class="news" novalidate>
             <input type="email" name="email" placeholder="Tu correo" required aria-label="Tu correo" autocomplete="email">
             <button class="btn" type="submit">Avísame</button>
@@ -618,25 +619,17 @@
   </div>
 </footer>
 
-<button class="bot-btn" id="bot-btn" aria-label="Abrir el asistente">
+<button class="bot-btn" id="bot-btn" type="button" aria-label="Abrir el asistente">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
 </button>
 <div class="bot" id="bot" role="dialog" aria-label="Asistente de CICLO">
-  <div class="bot-head"><span class="loader-ring" aria-hidden="true"></span><div><b>Asistente CICLO</b><small>Piezas, reparaciones y pedidos</small></div><button class="x" id="bot-x" aria-label="Cerrar">×</button></div>
-  <div class="bot-msgs" id="bot-msgs"></div>
-  <form class="bot-form" id="bot-form"><input id="bot-in" placeholder="Escribe tu pregunta" autocomplete="off"><button>Enviar</button></form>
+  <div class="bot-head"><span class="loader-ring" aria-hidden="true"></span><div><b>Asistente CICLO</b><small>Piezas, precios y reparaciones · ejemplo</small></div><button class="x" id="bot-x" aria-label="Cerrar">×</button></div>
+  <div class="bot-msgs" id="bot-msgs" role="log" aria-live="polite"></div>
+  <form class="bot-form" id="bot-form"><input id="bot-in" aria-label="Escribe tu pregunta al asistente" placeholder="Escribe tu pregunta" autocomplete="off"><button type="submit">Enviar</button></form>
 </div>
 
+<script src="config.js"></script>
 <script>
-  /* ===== Conexiones con automatizaciones (n8n u otras) =====
-     Pega aquí la URL de cada una cuando esté lista. Vacía = "muy pronto". */
-  const CONEXIONES = {
-    webhookContacto:    "https://uiemmc.app.n8n.cloud/webhook/ciclo-contacto",       // flujo «CICLO · Contacto web»
-    webhookNovedades:  "https://uiemmc.app.n8n.cloud/webhook/ciclo-novedades",                                                          // flujo «CICLO · Novedades» (n8n/CICLO_novedades.json): al activarlo, pegar https://uiemmc.app.n8n.cloud/webhook/ciclo-novedades
-    webhookChat:        "https://uiemmc.app.n8n.cloud/webhook/ciclo-asistente-web/chat", // flujo «CICLO · Asistente web»
-    webhookCita:        "https://uiemmc.app.n8n.cloud/webhook/ciclo-cita"   // flujo «CICLO · Cita web» (n8n/CICLO_cita_web.json): al activarlo, pegar https://uiemmc.app.n8n.cloud/webhook/ciclo-cita
-  };
-
   // Menú en móvil y tablet: se abre y cierra con el botón, al elegir una sección o con Esc
   const navEl = document.querySelector("nav"), menuBtn = document.querySelector(".menu-btn");
   const menu = abrir => { navEl.classList.toggle("abierto", abrir); menuBtn.setAttribute("aria-expanded", String(abrir)); menuBtn.setAttribute("aria-label", abrir ? "Cerrar el menú" : "Abrir el menú"); };
@@ -649,12 +642,13 @@
   fc.addEventListener("submit", async e => {
     e.preventDefault();
     const datos = Object.fromEntries(new FormData(fc));
+    if (!fc.correo.checkValidity() || !String(datos.correo || "").trim()) { nota.textContent = "Escribe un correo válido."; fc.correo.focus(); return; }
+    if (!String(datos.nombre || "").trim() || !String(datos.mensaje || "").trim()) { nota.textContent = "Rellena tu nombre y el mensaje."; return; }
     be.disabled = true; nota.textContent = "Enviando…";
-    try {
-      const r = await fetch(CONEXIONES.webhookContacto, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) });
-      if (!r.ok) throw new Error(r.status);
-      nota.textContent = "¡Gracias, " + datos.nombre + "! Te hemos enviado la respuesta a tu correo."; fc.reset();
-    } catch { nota.textContent = "No se ha podido enviar. Prueba de nuevo en un momento."; }
+    const r = await CICLO.post(CONEXIONES.webhookContacto, datos);
+    if (r.demo) { nota.textContent = CICLO.msgContacto(datos.nombre); fc.reset(); }
+    else if (r.ok) { nota.textContent = "¡Gracias, " + datos.nombre + "! Hemos recibido tu mensaje y el equipo te contestará por correo."; fc.reset(); }
+    else nota.textContent = (r.json && r.json.error) || "No se ha podido enviar. Revisa los datos y prueba de nuevo.";
     be.disabled = false;
   });
   // Los botones de cita llevan al formulario con el motivo ya elegido
@@ -680,11 +674,10 @@
   // Se manda { email, consentimiento, origen, fecha } al flujo «CICLO · Novedades» de n8n.
   // El descuento NO se genera aquí: no hay tienda ni sistema de cupones (ver marca/ESTADO-RECURSOS.md).
   const suscribir = async (email, origen) => {
-    if (!CONEXIONES.webhookNovedades) return { ok: false, msg: "La suscripción todavía no está activa. Vuelve a probar en unos días." };
-    const r = await fetch(CONEXIONES.webhookNovedades, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, consentimiento: true, origen, fecha: new Date().toISOString() }) });
-    if (!r.ok) throw new Error(String(r.status));
-    return { ok: true, msg: "¡Listo! Ya estás en la lista. El 10 % será para tu primer pedido cuando abramos la tienda online." };
+    const r = await CICLO.post(CONEXIONES.webhookNovedades, { email, consentimiento: true, origen, fecha: new Date().toISOString() });
+    if (r.demo) return { ok: true, msg: CICLO.msgNovedades() };
+    if (!r.ok) return { ok: false, msg: (r.json && r.json.error) || "No se ha podido apuntar ese correo. Revisa que sea válido." };
+    return { ok: true, msg: "¡Listo! Ya estás en la lista. El 10 % es un ejemplo del proyecto: no hay tienda ni cupones." };
   };
   const revisa = (form, nota) => {
     const email = form.email.value.trim(), ok = form.querySelector('[name="consentimiento"]') || document.querySelector('[form="' + form.id + '"][name="consentimiento"]');
@@ -721,17 +714,16 @@
     msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
   };
   let saludado = false;
-  const abre = (abrir) => { bot.classList.toggle("open", abrir); if (abrir && !saludado) { pinta("¡Hola! Soy el asistente de CICLO. Pregúntame por modelos, piezas o reparaciones.", "b"); saludado = true; } if (abrir) inp.focus(); };
+  const abre = (abrir) => { bot.classList.toggle("open", abrir); if (abrir && !saludado) { pinta((CICLO.demo ? "Modo demostración: " : "") + "¡Hola! Soy el asistente de CICLO. Pregúntame por modelos, piezas o reparaciones.", "b"); saludado = true; } if (abrir) inp.focus(); };
   document.getElementById("bot-btn").onclick = () => abre(!bot.classList.contains("open"));
   document.getElementById("bot-x").onclick = () => abre(false);
   document.getElementById("bot-form").addEventListener("submit", async e => {
     e.preventDefault(); const t = inp.value.trim(); if (!t) return; pinta(t, "u"); inp.value = "";
-    if (!CONEXIONES.webhookChat) { pinta("Todavía estoy en pruebas. De momento, escríbenos desde «Contáctanos».", "b"); return; }
     const espera = pinta("Escribiendo…", "b"); espera.style.opacity = ".6"; botRing?.classList.add("loading");
-    try {
-      const r = await fetch(CONEXIONES.webhookChat, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "sendMessage", sessionId: sesion, chatInput: t }) });
-      const j = await r.json(); espera.remove(); pinta(j.output || j.text || "No te he entendido, ¿puedes repetirlo?", "b"); botRing?.classList.remove("loading");
-    } catch { espera.remove(); pinta("Ahora mismo no puedo responder. Prueba más tarde.", "b"); botRing?.classList.remove("loading"); }
+    const r = await CICLO.post(CONEXIONES.webhookChat, { action: "sendMessage", sessionId: sesion, chatInput: t });
+    espera.remove(); botRing?.classList.remove("loading");
+    if (r.demo) pinta(CICLO.respuestaChat(t), "b");
+    else pinta((r.json && (r.json.output || r.json.text)) || "No te he entendido, ¿puedes repetirlo?", "b");
   });
 
 
@@ -791,6 +783,7 @@
     setTimeout(() => { if (!avisa) { io.disconnect(); ensenaTodo(); } }, 1500);
   } else ensenaTodo();
 </script>
+<script src="js/demo.js"></script>
 <script src="cita.js"></script>
 </body>
 </html>

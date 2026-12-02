@@ -3,9 +3,7 @@
 /* ===== Conexiones (misma idea que en index.html) =====
    urlStock: URL de un flujo de n8n (webhook GET) que devuelva el mismo formato que data/stock.json:
    { "ejemplo": true, "unidades": { "one": 14, "pro": 0, ... } }. Vacía = se usa data/stock.json (datos de ejemplo). */
-const CONEXIONES = {
-  urlStock: "https://uiemmc.app.n8n.cloud/webhook/ciclo-stock"
-};
+/* La dirección del flujo de stock está en config.js (CONEXIONES.urlStock). */
 
 /* ===== Catálogo real de la marca (precios en €) ===== */
 const CATALOGO = {
@@ -67,9 +65,9 @@ const stockValido = d => d && typeof d.unidades === "object" && d.unidades !== n
 async function cargarStock() {
   if (CONEXIONES.urlStock) {
     try {
-      const d = await pedirJSON(CONEXIONES.urlStock);
+      const d = await pedirJSON(CONEXIONES.urlStock, CONEXIONES.tiempoMaxMs);
       if (stockValido(d)) return { unidades: d.unidades, ejemplo: d.ejemplo === true, origen: "red" };
-    } catch (e) { /* si falla o viene vacío, caemos al JSON local */ }
+    } catch (e) { CICLO.activaDemo("El flujo de stock no responde."); }
   }
   try {
     const d = await pedirJSON("data/stock.json");
@@ -210,10 +208,12 @@ cargarStock().then(r => {
   pintaTodo();
   const nota = $("nota-stock"), aviso = $("aviso-demo");
   if (r.origen === "ninguno") {
-    nota.textContent = "No hemos podido cargar el stock, así que ahora mismo todo aparece disponible.";
+    nota.textContent = CICLO.esFile
+      ? "Abre esta web desde el servidor local (./servir.sh o python3 -m http.server): con file:// el navegador bloquea el stock y no se bloquea ninguna pieza."
+      : "No hemos podido cargar el stock, así que ahora mismo todo aparece disponible.";
     nota.classList.add("err");
   } else if (r.ejemplo) {
-    nota.textContent = "Stock de ejemplo (data/stock.json). En la versión final saldrá del almacén.";
+    nota.textContent = "Modo demostración: stock de ejemplo (data/stock.json). En la versión conectada saldrá de la hoja de stock mediante n8n.";
   } else {
     nota.textContent = "Stock al día.";
     aviso.hidden = true;

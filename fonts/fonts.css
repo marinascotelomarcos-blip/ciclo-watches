@@ -1,0 +1,5 @@
+/* Tipografías de la marca, alojadas en la propia carpeta (funcionan sin internet).
+   Son fuentes variables (un archivo por familia). Subconjunto latino: incluye ñ, tildes, ¿ ¡ y €.
+   Origen: Google Fonts (Unbounded y Manrope, licencia SIL Open Font License 1.1). */
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;src:url("unbounded-latin-var.woff2") format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url("manrope-latin-var.woff2") format("woff2")}
